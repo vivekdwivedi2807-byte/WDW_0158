@@ -1,0 +1,29 @@
+body{
+  padding-top: 50px;
+  padding-bottom: 50px;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 0;
+  margin-bottom: 0;
+  width: 100vw;
+ min-height: calc(100vh - 100px);
+ text-align: center;
+ 
+
+}
+hr{
+  width: 90%
+}
+section{
+  width: 30%
+}
+ul {
+  width: fit-content;
+  margin: 0 auto;
+  padding-left: 20px;
+}
+.container{
+   display: flex;
+   justify-content: space-around;
+  align-items: flex-start;  
+}
