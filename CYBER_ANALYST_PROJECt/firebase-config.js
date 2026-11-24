@@ -1,9 +1,9 @@
 // Copy the settings for your Firebase Web App into this object.
 // Get them from Firebase Console > Project settings > Your apps > Web app.
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "YOUR_PROJECT.firebaseapp.com",
-  databaseURL: "http://127.0.0.1:5500/CYBER_ANALYST_PROJECt/chat.HTML",
-  projectId: "YOUR_PROJECT_ID",
-  appId: "YOUR_APP_ID"
+  apiKey: "AIzaSyDRS69YKZvpcaNJxcC8hyJdtYKNV4s8I0w",
+  authDomain: "chat-c1d41.firebaseapp.com",
+  databaseURL: "https://chat-c1d41-default-rtdb.asia-southeast1.firebasedatabase.app/",
+  projectId: "chat-c1d41",
+  appId: "1:875445363963:web:da00cb491ca83361eefc5e"
 };

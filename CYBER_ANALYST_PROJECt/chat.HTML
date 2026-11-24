@@ -5,30 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Unlock Chat</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
       min-height: 100vh;
       display: grid;
       place-items: center;
+      padding: 16px;
       background: #eef2f8;
       font-family: Arial, sans-serif;
       color: #1d2939;
     }
 
     .unlock-card {
-      width: min(380px, calc(100% - 32px));
-      padding: 36px 28px;
+      width: min(380px, calc(100% - 16px));
+      padding: 32px 28px;
       border-radius: 20px;
       background: white;
       box-shadow: 0 12px 35px #172b4d20;
       text-align: center;
     }
 
-    /* CSS-drawn lock */
     .lock-icon {
       width: 72px;
       height: 80px;
@@ -78,13 +76,10 @@
       background: white;
     }
 
-    h1 {
-      margin: 0 0 8px;
-      font-size: 24px;
-    }
+    h1 { margin: 0 0 8px; font-size: 24px; }
 
     .description {
-      margin: 0 0 24px;
+      margin: 0 0 22px;
       color: #667085;
       font-size: 14px;
       line-height: 1.5;
@@ -92,19 +87,19 @@
 
     label {
       display: block;
-      margin-bottom: 8px;
+      margin: 14px 0 7px;
       text-align: left;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: bold;
     }
 
     input {
       width: 100%;
-      padding: 13px;
+      padding: 12px;
       border: 1px solid #d0d5dd;
       border-radius: 10px;
       font-size: 18px;
-      letter-spacing: 8px;
+      letter-spacing: 7px;
       text-align: center;
     }
 
@@ -115,83 +110,316 @@
 
     button {
       width: 100%;
-      margin-top: 16px;
-      padding: 13px;
+      margin-top: 14px;
+      padding: 12px;
       border: 0;
       border-radius: 10px;
       background: #4569bd;
       color: white;
-      font-size: 16px;
+      font-size: 15px;
       font-weight: bold;
       cursor: pointer;
     }
 
-    button:hover {
-      background: #34549d;
+    button:hover { background: #34549d; }
+
+    .secondary-button {
+      border: 1px solid #d0d5dd;
+      background: white;
+      color: #344054;
     }
 
-    #message {
-      min-height: 20px;
-      margin: 14px 0 0;
-      font-size: 14px;
+    .secondary-button:hover { background: #f6f8fb; }
+    .hidden { display: none; }
+
+    .notice {
+      min-height: 18px;
+      margin: 12px 0 0;
+      font-size: 13px;
+      line-height: 1.4;
     }
 
     .demo-note {
-      margin: 24px 0 0;
+      margin: 18px 0 0;
       color: #858d9b;
-      font-size: 12px;
+      font-size: 11px;
+      line-height: 1.45;
     }
-  </style>
- 
-</head>
 
+    .change-panel {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid #e5e7eb;
+      text-align: left;
+    }
+
+    .change-panel h2 { margin: 0 0 6px; font-size: 17px; }
+    .change-help { margin: 0 0 8px; color: #667085; font-size: 12px; line-height: 1.45; }
+    .change-panel input { font-size: 16px; letter-spacing: 5px; }
+
+    .lockout-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      background: #14213dcc;
+    }
+
+    .lockout-overlay.hidden { display: none; }
+
+    .lockout-dialog {
+      width: min(360px, 100%);
+      padding: 28px 24px;
+      border-radius: 18px;
+      background: white;
+      box-shadow: 0 18px 55px #0004;
+      text-align: center;
+    }
+
+    .lockout-dialog h2 { margin: 0 0 8px; font-size: 21px; }
+    .lockout-dialog p { margin: 0; color: #667085; font-size: 14px; line-height: 1.5; }
+    .countdown { display: block; margin-top: 18px; color: #4569bd; font-size: 30px; }
+  </style>
+</head>
 <body>
   <main class="unlock-card">
     <div class="lock-icon" aria-hidden="true">
       <div class="lock-shackle"></div>
-      <div class="lock-body">
-        <div class="keyhole"></div>
-      </div>
+      <div class="lock-body"><div class="keyhole"></div></div>
     </div>
 
     <h1>Unlock this chat</h1>
-    <p class="description">Enter the passcode to continue.</p>
+    <p class="description">Enter your passcode to continue. Three wrong entries pause access for 30 seconds; later pauses get longer.</p>
 
     <form id="unlockForm">
       <label for="passcode">Passcode</label>
-      <input
-        id="passcode"
-        type="password"
-        inputmode="numeric"
-        maxlength="4"
-        placeholder="••••"
-        autocomplete="off"
-        required
-      >
+      <input id="passcode" type="password" inputmode="numeric" maxlength="4"
+        pattern="[0-9]{4}" placeholder="4 digits" autocomplete="off" required>
       <button type="submit">Unlock chat</button>
     </form>
+    <p class="notice" id="message" role="status" aria-live="polite"></p>
 
-    <p id="message" role="status"></p>
-    <p class="demo-note">Demo passcode: 1234</p>
+    <button class="secondary-button" id="showChangeButton" type="button">Change passcode</button>
+
+    <section class="change-panel hidden" id="changePanel" aria-labelledby="changeTitle">
+      <h2 id="changeTitle">Change your passcode</h2>
+      <p class="change-help">Enter your current code, then choose a new 4-digit code.</p>
+      <form id="changeForm">
+        <label for="currentPasscode">Current passcode</label>
+        <input id="currentPasscode" type="password" inputmode="numeric" maxlength="4"
+          pattern="[0-9]{4}" autocomplete="current-password" required>
+
+        <label for="newPasscode">New passcode</label>
+        <input id="newPasscode" type="password" inputmode="numeric" maxlength="4"
+          pattern="[0-9]{4}" autocomplete="new-password" required>
+
+        <label for="confirmPasscode">Confirm new passcode</label>
+        <input id="confirmPasscode" type="password" inputmode="numeric" maxlength="4"
+          pattern="[0-9]{4}" autocomplete="new-password" required>
+
+        <button type="submit">Save new passcode</button>
+        <button class="secondary-button" id="cancelChangeButton" type="button">Cancel</button>
+      </form>
+      <p class="notice" id="changeMessage" role="status" aria-live="polite"></p>
+    </section>
+
+    <p class="demo-note" id="demoNote"></p>
   </main>
 
+  <div class="lockout-overlay hidden" id="lockoutOverlay" role="alertdialog" aria-modal="true" aria-labelledby="lockoutTitle" aria-describedby="lockoutDescription" tabindex="-1">
+    <div class="lockout-dialog">
+      <h2 id="lockoutTitle">Temporarily locked</h2>
+      <p id="lockoutDescription">Too many incorrect passcode attempts. You can try again when the timer ends.</p>
+      <strong class="countdown" id="lockoutCountdown">30 seconds</strong>
+    </div>
+  </div>
+
   <script>
+    const PASSCODE_KEY = "privateChatPasscode";
+    const DEFAULT_PASSCODE = "1234";
+    const FAILED_ATTEMPTS_KEY = "privateChatFailedAttempts";
+    const LOCKOUT_LEVEL_KEY = "privateChatLockoutLevel";
+    const LOCKOUT_UNTIL_KEY = "privateChatLockedUntil";
+
     const unlockForm = document.getElementById("unlockForm");
     const passcodeInput = document.getElementById("passcode");
     const message = document.getElementById("message");
-     
+    const changeForm = document.getElementById("changeForm");
+    const changePanel = document.getElementById("changePanel");
+    const changeMessage = document.getElementById("changeMessage");
+    const demoNote = document.getElementById("demoNote");
+    const lockoutOverlay = document.getElementById("lockoutOverlay");
+    const lockoutCountdown = document.getElementById("lockoutCountdown");
+    let countdownTimer = null;
+
+    function getSavedPasscode() {
+      return localStorage.getItem(PASSCODE_KEY) || DEFAULT_PASSCODE;
+    }
+
+    function readCount(key) {
+      const value = Number.parseInt(localStorage.getItem(key) || "0", 10);
+      return Number.isFinite(value) && value >= 0 ? value : 0;
+    }
+
+    function getLockoutUntil() {
+      return Number.parseInt(localStorage.getItem(LOCKOUT_UNTIL_KEY) || "0", 10) || 0;
+    }
+
+    function isLocked() {
+      return getLockoutUntil() > Date.now();
+    }
+
+    function updatePasscodeNote() {
+      const isCustom = Boolean(localStorage.getItem(PASSCODE_KEY));
+      demoNote.textContent = isCustom
+        ? "A custom passcode is saved in this browser. This is a learning demo, not secure authentication."
+        : "Default demo passcode: 1234. You can change it below. This is not secure authentication.";
+    }
+
+    function updateLockoutDisplay() {
+      const remainingMs = getLockoutUntil() - Date.now();
+
+      if (remainingMs <= 0) {
+        localStorage.removeItem(LOCKOUT_UNTIL_KEY);
+        lockoutOverlay.classList.add("hidden");
+        document.querySelector(".unlock-card").inert = false;
+        if (countdownTimer) {
+          clearInterval(countdownTimer);
+          countdownTimer = null;
+        }
+        return;
+      }
+
+      const seconds = Math.ceil(remainingMs / 1000);
+      lockoutCountdown.textContent = `${seconds} second${seconds === 1 ? "" : "s"}`;
+      lockoutOverlay.classList.remove("hidden");
+      document.querySelector(".unlock-card").inert = true;
+    }
+
+    function startLockout() {
+      const level = readCount(LOCKOUT_LEVEL_KEY);
+      const durationSeconds = Math.min(30 * (2 ** level), 300);
+
+      localStorage.setItem(LOCKOUT_LEVEL_KEY, String(level + 1));
+      localStorage.setItem(FAILED_ATTEMPTS_KEY, "0");
+      localStorage.setItem(LOCKOUT_UNTIL_KEY, String(Date.now() + durationSeconds * 1000));
+
+      updateLockoutDisplay();
+      if (countdownTimer) clearInterval(countdownTimer);
+      countdownTimer = setInterval(updateLockoutDisplay, 250);
+    }
+
+    function recordFailedAttempt() {
+      if (isLocked()) return;
+
+      const lockoutLevel = readCount(LOCKOUT_LEVEL_KEY);
+
+      // The first lock starts after 3 wrong attempts. After a lockout,
+      // each new wrong attempt starts a longer lock: 60, 120, up to 300 seconds.
+      if (lockoutLevel > 0) {
+        startLockout();
+        return;
+      }
+
+      const failedAttempts = readCount(FAILED_ATTEMPTS_KEY) + 1;
+      localStorage.setItem(FAILED_ATTEMPTS_KEY, String(failedAttempts));
+
+      if (failedAttempts >= 3) startLockout();
+    }
+
+    function clearFailedAttempts() {
+      localStorage.removeItem(FAILED_ATTEMPTS_KEY);
+      localStorage.removeItem(LOCKOUT_LEVEL_KEY);
+      localStorage.removeItem(LOCKOUT_UNTIL_KEY);
+      lockoutOverlay.classList.add("hidden");
+      document.querySelector(".unlock-card").inert = false;
+      if (countdownTimer) {
+        clearInterval(countdownTimer);
+        countdownTimer = null;
+      }
+    }
+
+    function showInvalidPasscode(target, input, text) {
+      recordFailedAttempt();
+      target.textContent = text;
+      target.style.color = "#c0392b";
+      input.value = "";
+      input.focus();
+      updateLockoutDisplay();
+    }
+
     unlockForm.addEventListener("submit", function (event) {
       event.preventDefault();
+      if (isLocked()) return;
 
-      if (passcodeInput.value === "1234") {
+      if (passcodeInput.value === getSavedPasscode()) {
+        clearFailedAttempts();
         window.location.href = "index.html";
       } else {
-        message.textContent = "Incorrect passcode. Try again.";
-        message.style.color = "#c0392b";
-        passcodeInput.value = "";
-        passcodeInput.focus();
+        showInvalidPasscode(message, passcodeInput, "Incorrect passcode.");
       }
     });
+
+    document.getElementById("showChangeButton").addEventListener("click", function () {
+      if (isLocked()) return;
+      changePanel.classList.toggle("hidden");
+      changeMessage.textContent = "";
+      if (!changePanel.classList.contains("hidden")) {
+        document.getElementById("currentPasscode").focus();
+      }
+    });
+
+    document.getElementById("cancelChangeButton").addEventListener("click", function () {
+      changeForm.reset();
+      changePanel.classList.add("hidden");
+      changeMessage.textContent = "";
+    });
+
+    changeForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      if (isLocked()) return;
+
+      const currentInput = document.getElementById("currentPasscode");
+      const current = currentInput.value;
+      const newPasscode = document.getElementById("newPasscode").value;
+      const confirmation = document.getElementById("confirmPasscode").value;
+
+      if (current !== getSavedPasscode()) {
+        showInvalidPasscode(changeMessage, currentInput, "Current passcode is incorrect.");
+        return;
+      }
+
+      clearFailedAttempts();
+
+      if (newPasscode === current) {
+        changeMessage.textContent = "Choose a different passcode.";
+        changeMessage.style.color = "#c0392b";
+        return;
+      }
+
+      if (newPasscode !== confirmation) {
+        changeMessage.textContent = "The new passcodes do not match.";
+        changeMessage.style.color = "#c0392b";
+        return;
+      }
+
+      localStorage.setItem(PASSCODE_KEY, newPasscode);
+      changeForm.reset();
+      changeMessage.textContent = "Passcode changed. Use the new code next time you unlock.";
+      changeMessage.style.color = "#218838";
+      updatePasscodeNote();
+    });
+
+    updatePasscodeNote();
+    updateLockoutDisplay();
+    if (isLocked()) countdownTimer = setInterval(updateLockoutDisplay, 250);
   </script>
+
+
 </body>
 </html>
+
+
+
