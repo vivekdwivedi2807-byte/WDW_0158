@@ -6,6 +6,33 @@
     <title>Rowspan and Colspan</title>
 </head>
 <body>
-    
+    <table border="1">
+  <caption><strong>Weekly Timetable</strong></caption>
+  <thead>
+    <tr>
+      <th scope="col">Day</th>
+      <th scope="col">9-10</th>
+      <th scope="col">10-11</th>
+      <th scope="col">11-12</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mon</td>
+      <td>Maths</td>
+      <td>HTML</td>
+      <td rowspan="2">Web Lab</td>
+    </tr>
+    <tr>
+      <td>Tue</td>
+      <td>DBMS</td>
+      <td>OS</td>
+    </tr>
+    <tr>
+      <td>Wed</td>
+      <td colspan="3">Seminar</td>
+    </tr>
+  </tbody>
+</table>
 </body>
 </html>
