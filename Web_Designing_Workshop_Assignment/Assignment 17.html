@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 17: Form Attributes and Input Validation</title>
+</head>
+<body>
+
+    <form action="submit.php" method="POST">
+        <p>
+            <input type="text" name="fullname" placeholder="Full name" required>
+        </p>
+        <p>
+            <input type="email" name="email" placeholder="you@college.edu" required>
+        </p>
+        <p>
+            <input type="tel" name="mobile" placeholder="10-digit mobile" pattern="[0-9]{10}" title="Enter exactly 10 digits" required>
+        </p>
+        <p>
+            <input type="password" name="password" placeholder="Min 6 characters" minlength="6" required>
+        </p>
+        <p>
+            <input type="number" name="age" placeholder="Age (17-30)" min="17" max="30" required>
+        </p>
+        <p>
+            <button type="submit">Register</button>
+        </p>
+    </form>
+
+</body>
+</html>
