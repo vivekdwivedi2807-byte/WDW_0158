@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nested and Responsive Tables</title>
+  <style>
+    /* Responsive wrapper to enable horizontal scrolling on small screens */
+    .table-container {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid #4CAF50; /* Green outer border shown in the output */
+      padding: 25px;
+      box-sizing: border-box;
+    }
+
+    /* Styling for both outer and inner tables */
+    table {
+      border-collapse: collapse;
+      font-family: "Times New Roman", Times, serif;
+      text-align: center;
+    }
+
+    th, td {
+      border: 1px solid #555;
+      padding: 10px 14px;
+    }
+
+    /* Left-align text inside the nested table cells to match the image */
+    .nested-table td {
+      text-align: left;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Outer responsive wrapper -->
+  <div class="table-container">
+    
+    <!-- Outer Table -->
+    <table>
+      <thead>
+        <tr>
+          <th>Day</th>
+          <th>Lab Batches</th>
+          <th>Faculty</th>
+          <th>Room</th>
+          <th>Time</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Friday</td>
+          <td>
+            <!-- Nested Table inside the "Lab Batches" cell -->
+            <table class="nested-table">
+              <thead>
+                <tr>
+                  <th>Batch</th>
+                  <th>System</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A1</td>
+                  <td>PC 1-20</td>
+                </tr>
+                <tr>
+                  <td>A2</td>
+                  <td>PC 21-40</td>
+                </tr>
+              </tbody>
+            </table>
+          </td>
+          <td>Dr. Sharma</td>
+          <td>Lab 2</td>
+          <td>2-4 PM</td>
+        </tr>
+      </tbody>
+    </table>
+
+  </div>
+
+</body>
+</html>
