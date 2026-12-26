@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="240" viewBox="0 0 800 240">
+<defs>
+<linearGradient id="sky" x2="1" y2="1"><stop stop-color="#20a5ad"/><stop offset="1" stop-color="#28517f"/></linearGradient>
+<linearGradient id="sun" x2="1" y2="1"><stop stop-color="#80aeb9" stop-opacity=".85"/><stop offset="1" stop-color="#80aeb9" stop-opacity=".1"/></linearGradient>
+<linearGradient id="mountain" x2="1" y2=".5"><stop stop-color="#25223e"/><stop offset="1" stop-color="#131c2d"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v240H0z"/>
+<circle cx="550" cy="205" r="182" fill="url(#sun)"/>
+<path fill="url(#mountain)" d="M0 188L130 113 273 198 472 79 704 187 800 151V240H0Z"/>
+</svg>
