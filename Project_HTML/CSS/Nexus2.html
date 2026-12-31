@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS</title>
+    <style>
+     .brand {
+       font-family: system-ui, sans-serif;
+       font-weight: 900;
+       color: #c084fc;
+       letter-spacing: 0.05em;
+    }
+     .navbar {
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  gap: 20px;
+  display: flex;
+  align-items: center;
+  padding: 15px 30px;
+  gap: 20px;
+  border-bottom: 1px solid #333149;
+
+}
+
+.brand {
+  margin-right: auto;
+  font-weight: bold;
+  color: #c084fc;
+}
+
+.navbar a {
+  text-decoration: none;
+  color: white;
+}
+body{
+     margin: 0;
+  background-color: #10101B;
+  color: #F1F1FA;
+  font-family: system-ui, sans-serif;
+}
+.gl {
+    font-size: 9px;
+  color: #67e8f9;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  align-items: justify;
+  margin-left: 30px;
+}
+.games{
+  margin-left: 30px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+}
+.game{
+  margin-left: 30px;
+  margin-top: 0px;
+  margin-bottom: 0px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+}
+.search-list{
+  margin-left: 30px;
+  margin-top: 20px;
+  margin-bottom: 0px;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+
+}
+.search-bar{
+
+   width: 100%;
+ font-size: 9px;
+  color: #67e8f9;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  align-items: justify;
+  margin-left: 30px;
+}
+.search-bar::placeholder {
+  color: #aaa9c4;
+}
+.search-bar:focus {
+  outline: none;
+  border-color: #a855f7;
+  box-shadow: 0 0 8px #a855f755;
+}
+.catalog {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 12px;
+  margin-top: 20px;
+  text-decoration: none;
+}
+
+.sidebar {
+  background: #202031;
+  padding: 10px;
+  border-radius: 10px;
+  color: white;
+ 
+}
+a {
+  text-decoration: none;
+  color: white;
+  display: block;
+  padding: 8px;
+  border-radius: 6px;
+}
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.game-card {
+  background: #222235;
+  padding: 8px;
+  border-radius: 12px;
+  color: white;
+}
+
+.game-card img {
+  width: 100%;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.game-card h3 {
+  font-size: 14px;
+}
+
+.game-card p {
+  font-size: 12px;
+  color: #aaa9c4;
+}
+
+    </style>
+</head>
+<body>
+ <div class="container">
+
+    <nav class="navbar">  
+    <span class="brand">🎮NEXUS</span>
+    <a href="home.html">Home</a>
+    <a href="games.html">Games</a>
+    </nav>
+  
+    <span class="gl">GAME LIBRARY</span>
+    <h1 class="games">All Games</h1>
+    <span class="game">Explore the collection</span>
+
+    <div class="search-list">
+    <input type="search" class="search-bar" placeholder="🔍 Search games...">
+    </div>
+   
+    <div class="catalog">
+
+  <div class="sidebar">
+    <a href="games.html">All games</a>
+    <a href="games.html?action">Action</a>
+    <a href="games.html?racing">Racing</a>
+    <a href="games.html?rpg">RPG</a>
+    <a href="games.html?strategy">Strategy</a>
+  </div>
+
+  <div class="games-grid">
+
+    <div class="game-card">
+      <img src="shadow-quest.svg" alt="Shadow Quest">
+      <h3>Shadow Quest</h3>
+      <p>Action</p>
+    </div>
+
+    <div class="game-card">
+      <img src="neon-drift.svg" alt="Neon Drift">
+      <h3>Neon Drift</h3>
+      <p>Racing</p>
+    </div>
+
+    <div class="game-card">
+      <img src="solar-rift.svg" alt="Solar Rift">
+      <h3>Solar Rift</h3>
+      <p>RPG</p>
+    </div>
+
+    <div class="game-card">
+      <img src="ocean-run.svg" alt="Ocean Run">
+      <h3>Ocean Run</h3>
+      <p>Action</p>
+    </div>
+
+    <div class="game-card">
+      <img src="wild-lands.svg" alt="Wild Lands">
+      <h3>Wild Lands</h3>
+      <p>RPG</p>
+    </div>
+
+    <div class="game-card">
+      <img src="dark-orbit.svg" alt="Dark Orbit">
+      <h3>Dark Orbit</h3>
+      <p>Strategy</p>
+    </div>
+
+  </div>
+</div>
+
+ </div>
+</body>
+</html>
