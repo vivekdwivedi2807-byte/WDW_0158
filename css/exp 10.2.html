@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase Hamburger Menu</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Times New Roman", serif;
+            background-color: white;
+        }
+
+        /* Header */
+        .navbar {
+            background-color: #222;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 25px;
+            height: 90px;
+        }
+
+        /* Logo */
+        .logo {
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        /* Hamburger Icon */
+        .menu-icon {
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        /* Right Navigation */
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+
+        .nav-right a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Dropdown Menu */
+        .dropdown-menu {
+            background-color: #333;
+            text-align: center;
+            padding: 20px 0;
+            display: none;
+        }
+
+        .dropdown-menu.active {
+            display: block;
+        }
+
+        .dropdown-menu ul {
+            list-style: none;
+        }
+
+        .dropdown-menu li {
+            margin: 15px 0 25px;
+        }
+
+        .dropdown-menu a {
+            color: white;
+            text-decoration: none;
+            font-size: 24px;
+        }
+
+        .dropdown-menu a:hover {
+            color: #ddd;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 600px) {
+            .navbar {
+                padding: 15px;
+            }
+
+            .logo {
+                font-size: 24px;
+            }
+
+            .menu-icon {
+                font-size: 32px;
+            }
+
+            .nav-right {
+                gap: 15px;
+            }
+
+            .nav-right a {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <div class="logo">ShopEase</div>
+
+        <!-- Hamburger Button -->
+        <button class="menu-icon"
+                id="menuButton"
+                aria-label="Toggle navigation menu"
+                aria-expanded="true"
+                aria-controls="dropdownMenu">
+            &#9776;
+        </button>
+
+        <!-- Right Side -->
+        <div class="nav-right">
+            <a href="#">Cart 🛒</a>
+            <a href="#">Login</a>
+        </div>
+
+    </nav>
+
+    <!-- Dropdown Navigation Menu -->
+    <div class="dropdown-menu active" id="dropdownMenu">
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Products</a></li>
+            <li><a href="#">Categories</a></li>
+            <li><a href="#">Deals</a></li>
+            <li><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+   
+
+</body>
+</html>
