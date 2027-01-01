@@ -1,92 +1,333 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NEXUS1</title>
-    <style>
-        .brand {
-       font-family: system-ui, sans-serif;
-       font-weight: 900;
-       color: #c084fc;
-       letter-spacing: 0.05em;
-    }
-     .navbar {
-  display: flex;
-  align-items: center;
-  padding: 15px 30px;
-  gap: 20px;
-  display: flex;
-  align-items: center;
-  padding: 15px 30px;
-  gap: 20px;
-  border-bottom: 1px solid #333149;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
+  <title>NEXUS Gaming</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+ <style>
+  * {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
+
+body {
+  background-color: #10101b;
+  color: #f1f1fa;
+  font-family: system-ui, sans-serif;
+}
+
+/* Navbar */
+
+.navbar {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+
+  padding: 20px 5%;
+
+  background-color: #151524;
+  border-bottom: 1px solid #333149;
+}
+
 .brand {
   margin-right: auto;
-  font-weight: bold;
   color: #c084fc;
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 1px;
 }
 
 .navbar a {
   text-decoration: none;
-  color: white;
+  color: #f1f1fa;
+  font-size: 16px;
 }
-body{
-     margin: 0;
-  background-color: #10101B;
-  color: #F1F1FA;
-  font-family: system-ui, sans-serif;
+
+.navbar a:hover,
+.navbar a.active {
+  color: #c084fc;
 }
-.ph{
-  font-size: 9px;
+
+/* Main content */
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 30px auto;
+}
+
+/* Hero section */
+
+.hero {
+  min-height: 340px;
+  display: flex;
+  align-items: center;
+
+  padding: 35px;
+  border-radius: 18px;
+
+  background: linear-gradient(
+    120deg,
+    #201335,
+    #34245e,
+    #1c2855
+  );
+
+  border: 1px solid #644497;
+}
+
+.eyebrow {
   color: #67e8f9;
+  font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.15em;
-  align-items: justify;
-  margin-left: 30px;
-}
-.games{
-    margin-left: 30px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-}
-.explore-games{
-    margin-left: 10px;
-    margin-top: 0px;
-    margin-bottom: 0px;
-    border: 1px solid #4d416b;
-}
-.explore-list{
-   
-    width: 120px;
-    margin-top: 10px;
-   font-size: 10px;
-  color: #67e8f9;
-  
-  margin-left: 30px;
+  letter-spacing: 3px;
+  margin-bottom: 12px;
 }
 
-    </style>
-</head>
+.hero h1 {
+  font-size: clamp(36px, 6vw, 72px);
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.description {
+  color: #c4c3da;
+  margin: 15px 0;
+  font-size: 16px;
+}
+
+/* Explore button */
+
+.button {
+  display: inline-block;
+
+  background-color: #9333ea;
+  color: white;
+
+  padding: 12px 22px;
+  border-radius: 8px;
+
+  text-decoration: none;
+  font-weight: bold;
+
+  transition: 0.3s;
+}
+
+.button:hover {
+  background-color: #a855f7;
+  box-shadow: 0 0 18px #a855f766;
+}
+
+/* Trending Games */
+
+.trending,
+.categories {
+  margin-top: 35px;
+}
+
+h2 {
+  font-size: 25px;
+  margin-bottom: 18px;
+}
+
+/* Game cards grid */
+
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.game-card {
+  background-color: #222235;
+  padding: 12px;
+  border-radius: 14px;
+  transition: transform 0.3s;
+}
+
+.game-card:hover {
+  transform: translateY(-5px);
+}
+
+.game-card img {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.game-card h3 {
+  font-size: 18px;
+  margin: 10px 0 4px;
+}
+
+.game-card p {
+  font-size: 14px;
+  color: #aaa9c4;
+}
+
+.rating {
+  display: inline-block;
+  margin-top: 8px;
+  color: #facc15;
+  font-size: 14px;
+}
+
+/* Categories */
+
+.category-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.category-list a {
+  background-color: #28223c;
+  border: 1px solid #594775;
+
+  color: #e0c7ff;
+  text-decoration: none;
+
+  padding: 9px 18px;
+  border-radius: 25px;
+}
+
+.category-list a:hover {
+  background-color: #62319c;
+}
+
+/* Footer */
+
+footer {
+  margin-top: 40px;
+  padding: 20px 5%;
+
+  border-top: 1px solid #333149;
+  color: #aaa9c4;
+
+  font-size: 14px;
+}
+
+/* Mobile screen */
+
+@media (max-width: 700px) {
+
+  .games-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .hero {
+    padding: 22px;
+    min-height: 260px;
+  }
+
+}
+
+@media (max-width: 450px) {
+
+  .games-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .navbar {
+    gap: 14px;
+  }
+
+}
+ </style>
 <body>
-    <div class="container">
 
-    <nav class="navbar">  
-    <span class="brand">🎮NEXUS</span>
-    <a href="home.html">Home</a>
-    <a href="games.html">Games</a>
-    </nav>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <span class="brand">◈ NEXUS</span>
 
-    <div class="explores">
-        <span class="ph">PLAYER HUB</span>
-        <h1 class="games">Enter the</h1>
-        <h1 class="games">gaming world</h1>
-    </div>
-    <div class="explore-games">
-    <input type="text" placeholder="Explore games ➡️" class="explore-list">
-    </div>
-  </div>
+    <a href="index.html" class="active">Home</a>
+    <a href="Nexus2.html">Games</a>
+  </nav>
+
+  <main class="container">
+
+    <!-- Hero section -->
+    <section class="hero">
+
+      <div class="hero-content">
+        <p class="eyebrow">PLAYER HUB</p>
+
+        <h1>Enter the<br>gaming world.</h1>
+
+        <p class="description">
+          Discover your next favorite game.
+        </p>
+
+        <a href="Nexus2.html" class="button">
+          Explore Games →
+        </a>
+      </div>
+
+    </section>
+
+    <!-- Trending Games -->
+    <section class="trending">
+
+      <h2>🔥 Trending Games</h2>
+
+      <div class="games-grid">
+
+        <div class="game-card">
+          <img src="images/shadow-quest.svg"
+               alt="Shadow Quest landscape">
+
+          <h3>Shadow Quest</h3>
+          <p>Action</p>
+          <span class="rating">★ 4.8</span>
+        </div>
+
+        <div class="game-card">
+          <img src="images/neon-drift.svg"
+               alt="Neon Drift landscape">
+
+          <h3>Neon Drift</h3>
+          <p>Racing</p>
+          <span class="rating">★ 4.6</span>
+        </div>
+
+        <div class="game-card">
+          <img src="images/solar-rift.svg"
+               alt="Solar Rift landscape">
+
+          <h3>Solar Rift</h3>
+          <p>RPG</p>
+          <span class="rating">★ 4.9</span>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories">
+
+      <h2>🎯 Categories</h2>
+
+      <div class="category-list">
+        <a href="games.html">Action</a>
+        <a href="games.html">Racing</a>
+        <a href="games.html">RPG</a>
+        <a href="games.html">Strategy</a>
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>◈ NEXUS GAMING</p>
+    <p>© 2026 Nexus Gaming</p>
+  </footer>
+
 </body>
 </html>
