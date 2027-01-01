@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Living ASCII Portrait</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #050505;
+      color: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow: hidden;
+      font-family: "Courier New", Courier, monospace;
+    }
+
+    /* Upload button styling */
+    .controls {
+      position: fixed;
+      top: 16px;
+      left: 16px;
+      z-index: 10;
+    }
+
+    .upload-btn {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .upload-btn:hover {
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    input[type="file"] {
+      display: none;
+    }
+
+    #ascii {
+      font-size: 7px;
+      line-height: 6.5px;
+      letter-spacing: 1.5px;
+      white-space: pre;
+      user-select: none;
+      text-shadow: 0 0 4px rgba(255, 255, 255, 0.25);
+    }
+
+    canvas {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="controls">
+    <label class="upload-btn">
+      Choose Photo
+      <input type="file" id="imageUpload" accept="image/*" />
+    </label>
+  </div>
+
+  <pre id="ascii">Click "Choose Photo" to load your portrait...</pre>
+  <canvas id="canvas"></canvas>
+
+  <script>
+    const asciiEl = document.getElementById("ascii");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d", { willReadFrequently: true });
+    const imageUpload = document.getElementById("imageUpload");
+
+    const DENSITY = " .'`^\",:;Il!i><~+_-?][}{1)(|\\/tfjrxnuvczXYUJCLQ0OZmwqpdbkhao*#MW&8%B@$";
+    const WIDTH = 140;
+
+    let img = new Image();
+    let frame = 0;
+    let animationId = null;
+
+    // Listen for when you pick a photo from your computer
+    imageUpload.addEventListener("change", (event) => {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        img = new Image();
+        img.onload = () => {
+          if (animationId) cancelAnimationFrame(animationId);
+          startAscii();
+        };
+        img.src = "minee.jpeg";
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function startAscii() {
+      const aspectRatio = img.height / img.width;
+      const HEIGHT = Math.floor(WIDTH * aspectRatio * 0.85);
+
+      canvas.width = WIDTH;
+      canvas.height = HEIGHT;
+
+      function render() {
+        ctx.drawImage(img, 0, 0, WIDTH, HEIGHT);
+        const imageData = ctx.getImageData(0, 0, WIDTH, HEIGHT).data;
+
+        let output = "";
+        frame += 0.06;
+
+        for (let y = 0; y < HEIGHT; y++) {
+          for (let x = 0; x < WIDTH; x++) {
+            const idx = (y * WIDTH + x) * 4;
+            const r = imageData[idx];
+            const g = imageData[idx + 1];
+            const b = imageData[idx + 2];
+
+            let avg = 0.299 * r + 0.587 * g + 0.114 * b;
+            avg = (avg - 128) * 1.45 + 128;
+            avg = Math.max(0, Math.min(255, avg));
+
+            let shimmer = 0;
+            if (avg > 35) {
+              shimmer = Math.sin(x * 0.15 + y * 0.15 + frame) * 12;
+            }
+
+            const finalBrightness = Math.max(0, Math.min(255, avg + shimmer));
+            const charIndex = Math.floor(
+              (finalBrightness / 255) * (DENSITY.length - 1)
+            );
+
+            output += DENSITY[charIndex];
+          }
+          output += "\n";
+        }
+
+        asciiEl.textContent = output;
+        animationId = requestAnimationFrame(render);
+      }
+
+      render();
+    }
+  </script>
+</body>
+</html>
